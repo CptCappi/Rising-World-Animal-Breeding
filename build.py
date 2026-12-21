@@ -1,0 +1,23 @@
+from pathlib import Path
+from zipfile import ZipFile
+import os,subprocess,sys,tempfile,hashlib
+root=Path(__file__).resolve().parent
+jdk=Path(sys.argv[1]).resolve()/'bin'
+api=Path(sys.argv[2]).resolve(strict=True)
+base=root/'upstream/AnimalBreeding.before.jar'
+def run(tool,*args):
+    subprocess.run([str(jdk/tool),*args],cwd=work,check=True)
+with tempfile.TemporaryDirectory() as tmp:
+    tmp=Path(tmp)
+    work=tmp/'birth-0945'
+    work.mkdir()
+    run('javac','--release','21','-cp',os.pathsep.join(map(str,[api,base])),'-d','.',root/'src/HavenBirth.java')
+    run('java',root/'src/BirthFix.java',base,'AnimalBreeding.jar')
+    work=tmp/'perf'
+    work.mkdir()
+    run('javac','--release','21','-cp',os.pathsep.join(map(str,[api,base])),'-d','.',root/'src/HavenScan.java')
+    run('java','-cp',os.pathsep.join(map(str,[api,base,work])),root/'src/Patch.java')
+    out=root/'AnimalBreeding.jar'
+    out.write_bytes((work/out.name).read_bytes())
+    print(hashlib.sha256(out.read_bytes()).hexdigest())
+
