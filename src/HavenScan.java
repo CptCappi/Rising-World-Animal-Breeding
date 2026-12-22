@@ -57,6 +57,7 @@ public final class HavenScan {
                 known.add(id);
                 owned.add(n);
                 if (n.hasPersistentAttribute("ab2.pregnant")) PregnancyBirthFeature.check(plugin,n);
+                Herd.observe(n);
             } catch (Exception ex) {
                 if (now >= lastError) {
                     System.err.println("[HavenScan] NPC " + id + " check failed: " + ex);

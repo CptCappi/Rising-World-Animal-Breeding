@@ -1,2 +1,2 @@
-d5c480d0d24783e7cf41ee2befbef160d28dfa97767d7f2e4f189dd32fecf710  AnimalBreeding-0.7.46-gh1.zip
-e33428ea63dfc131180da563ab0fe564e7d0fdf37646c1b29fdc798ad29a9031  AnimalBreeding/AnimalBreeding.jar
+78d704cba82d0cd8ebef6e9a3c2f300459d63e5198d870486dcc63c4438f1b9c  AnimalBreeding-0.7.46-gh6.zip
+4bfcec51d0f0d58c83ddb86af3b9cb213a34b40e07839efa07409aea57148ac6  AnimalBreeding/AnimalBreeding.jar

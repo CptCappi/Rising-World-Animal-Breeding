@@ -21,9 +21,10 @@ public final class HavenBirth {
         HashSet<Long> existing=new HashSet<>();
         for(Npc npc:World.getAllNpcs())if(npc!=null && npc.getTypeID()==type)existing.add(npc.getGlobalID());
         // Reserve this pregnancy before spawning. Never blindly retry after a partial success.
+        parent.setPersistentAttribute("haven.unconfirmed",stamp);
         parent.setPersistentAttribute(ATTEMPT,stamp);
         Npc baby=(Npc)method.invoke(receiver,args);
-        if(baby!=null)return baby;
+        if(baby!=null){parent.deletePersistentAttribute("haven.unconfirmed");return baby;}
         for(Npc npc:World.getAllNpcs()){
             if(npc==null || npc.getTypeID()!=type || existing.contains(npc.getGlobalID()))continue;
             Vector3f pos=npc.getPosition();
@@ -32,7 +33,10 @@ public final class HavenBirth {
             baby=npc;
         }
         if(baby==null)System.err.println("[HavenBirth] Unconfirmed spawn, retries paused for "+parent.getGlobalID());
-        else System.out.println("[HavenBirth] Matched newborn "+baby.getGlobalID());
+        else {
+            parent.deletePersistentAttribute("haven.unconfirmed");
+            System.out.println("[HavenBirth] Matched newborn "+baby.getGlobalID());
+        }
         return baby;
     }
 }
