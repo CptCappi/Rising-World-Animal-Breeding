@@ -3,19 +3,21 @@ from pathlib import Path
 import os, subprocess, sys, tempfile
 jdk=Path(sys.argv[1]).resolve()/'bin'
 api=Path(sys.argv[2]).resolve()
-jar=Path(__file__).resolve().parent/'AnimalBreeding-gh7.jar'
+jar=Path(__file__).resolve().parent/'AnimalBreeding-gh8.jar'
 files={
 'definitions/Npcs': 'public class Npcs {public static class NpcDefinition {public String name="cow";}}',
 'definitions/Items':"""public class Items {
- public static class ItemDefinition {public float maxvalue=100; public short id; public String name;}
- public enum ItemInfoType {Cut}
- public static class ItemInfo {public ItemDefinition targetitem=new ItemDefinition();public int targetcount;}
+ public static class ItemDefinition {public float maxvalue=100; public short id, stacksize; public String name;}
 }""",
 'definitions/Definitions':"""public class Definitions {
- public static Items.ItemInfo getItemInfo(Items.ItemDefinition d,Items.ItemInfoType t){
-  boolean leaf=d.name.equals("lettuce");
-  Items.ItemInfo r=new Items.ItemInfo();r.targetcount=leaf?4:6;
-  r.targetitem.id=(short)(leaf?607:615);r.targetitem.name=leaf?"lettuceleaves":"pumpkinslice";return r;
+ public static boolean missing, insufficientCapacity;
+ public static Items.ItemDefinition getItemDefinition(String name){
+  if(missing || !name.equals("lettuceleaves") && !name.equals("pumpkinslice"))return null;
+  var item=new Items.ItemDefinition();
+  item.name=name;
+  item.id=(short)(name.equals("lettuceleaves")?607:615);
+  item.stacksize=(short)(insufficientCapacity?1:name.equals("lettuceleaves")?32:8);
+  return item;
  }
 }""",
 'objects/Inventory':"""public class Inventory {
@@ -67,6 +69,7 @@ with tempfile.TemporaryDirectory() as tmp:
         (d/(cls+'.java')).write_text('package net.risingworld.api.'+folder+'; '+source)
     (d/'Test.java').write_text("""package animalbreeding;
 import net.risingworld.api.objects.*;
+import net.risingworld.api.definitions.Definitions;
 public class Test {
  public static void main(String[] args)throws Exception{
   Class.forName("animalbreeding.AnimalBreeding",false,Test.class.getClassLoader()).getDeclaredMethods();
@@ -81,6 +84,10 @@ public class Test {
   for(String name:new String[]{"lettuce","pumpkin"}){
    Inventory v=p.inv;v.source=new Item();v.source.name=name;
    var q=Inventory.SlotType.Quickslot;
+   Definitions.missing=true;Herd.cut(p,name,0,q);assert v.source!=null && v.out==null;
+   Definitions.missing=false;
+   Definitions.insufficientCapacity=true;Herd.cut(p,name,0,q);assert v.source!=null && v.out==null;
+   Definitions.insufficientCapacity=false;
    v.out=new Item();Herd.cut(p,name,0,q);assert v.source!=null && v.out.name.equals("bucketwood");
    v.out=null;v.fail=true;Herd.cut(p,name,0,q);assert v.source!=null && v.out==null;
    v.fail=false;Herd.cut(p,name,1,q);assert v.source!=null && v.out==null;

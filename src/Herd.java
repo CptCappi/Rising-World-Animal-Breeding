@@ -2,6 +2,7 @@ package animalbreeding;
 
 import java.util.Locale;
 import net.risingworld.api.*;
+import net.risingworld.api.definitions.Definitions;
 import net.risingworld.api.events.*;
 import net.risingworld.api.events.player.PlayerCommandEvent;
 import net.risingworld.api.objects.*;
@@ -74,9 +75,10 @@ public final class Herd implements Listener {
         boolean lettuce=name.equals("lettuce");
         int amount=lettuce?4:6;
         String output=lettuce?"lettuceleaves":"pumpkinslice";
-        var rule=net.risingworld.api.definitions.Definitions.getItemInfo(source.getDefinition(),
-            net.risingworld.api.definitions.Items.ItemInfoType.Cut);
-        if(rule==null || rule.targetitem==null || !output.equals(rule.targetitem.name) || rule.targetcount!=amount){
+        // These are the two supported cuts. Their native Cut metadata may not
+        // populate through the server API even when the items are available.
+        var target=Definitions.getItemDefinition(output);
+        if(target==null || !output.equals(target.name) || target.stacksize<amount){
             p.sendTextMessage("Cutting recipe unavailable. Kept the whole item.");return;
         }
         var bag=Inventory.SlotType.Inventory;
@@ -85,7 +87,7 @@ public final class Herd implements Listener {
             if(inv.getItem(i,bag)==null){dest=i;break;}
         }
         if(dest<0){p.sendTextMessage("Free one backpack slot for the portions.");return;}
-        Item result=inv.addItemToSlot(rule.targetitem.id,0,amount,dest,bag);
+        Item result=inv.addItemToSlot(target.id,0,amount,dest,bag);
         if(result==null || !result.isValid()){
             p.sendTextMessage("Could not place portions in the backpack.");return;
         }

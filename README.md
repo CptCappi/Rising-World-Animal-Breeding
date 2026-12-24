@@ -5,13 +5,17 @@ Community edition for Rising World Unity 0.9.4.5, maintained by CptCappi at Game
 
 ## Install or update
 
-**A full server restart is required for gh7.** Stop the server, replace the JAR, then start the server.
+**Install gh8 with a full server restart.** Stop the server, replace the JAR, then start the server.
 
 1. Stop the server. Back up your world and the entire AnimalBreeding folder together.
-2. Download the [community ZIP](https://github.com/CptCappi/Rising-World-Animal-Breeding/releases/download/v0.7.46-gh7/AnimalBreeding-0.7.46-gh7.zip). Extract AnimalBreeding/AnimalBreeding.jar under Plugins. Replace the previous JAR, keeping all settings and data. Run only one copy.
+2. Download the [community ZIP](https://github.com/CptCappi/Rising-World-Animal-Breeding/releases/download/v0.7.46-gh8/AnimalBreeding-0.7.46-gh8.zip). Extract AnimalBreeding/AnimalBreeding.jar under Plugins. Replace the previous JAR, keeping all settings and data. Run only one copy.
 3. Start on a test world first. Check the plugin log for AnimalBreeding and the HavenScan batching message during an animal update. Verify a birth, ownership and the next scan before upgrading production. Restore both backups together if rolling back.
 
 [Related crafting and HavenWatch updates](https://github.com/CptCappi/Gamers-Haven-Rising-World-Plugins/releases/tag/rw-0.9.4.5-r9)
+
+## gh8 crop cutting
+
+Hold one whole lettuce or pumpkin and crouch + right-click to open the cutting menu. One lettuce yields four leaves. One pumpkin yields six slices. Both conversions were verified in game on Gamer's Haven.
 
 ## gh7 horse controls
 
@@ -25,7 +29,7 @@ Back up the world and the plugin's Dairy directory together. Each world has its 
 
 ## gh6 herd care and breeding
 
-Build with the command below and run `python test_herd.py /path/to/jdk-27 /path/to/PluginAPI.jar`. The output is `AnimalBreeding-gh7.jar`. Keep only one AnimalBreeding JAR installed. Check for the gh6 herd care log line.
+Build with the command below and run `python test_herd.py /path/to/jdk-27 /path/to/PluginAPI.jar`. The output is `AnimalBreeding-gh8.jar`. Keep only one AnimalBreeding JAR installed. Check for the gh6 herd care log line.
 
 * The 40 m mate search is centered on the selected animal and covers the width of a 32 Ã— 32 pen. Opposite corners can be out of range. Nearby compatible animals you can manage may appear across claim boundaries. The six-second mating delay is unchanged.
 * Right-click with food to contribute up to the remaining five portions per parent. Partial feeds carry over. Cattle take wheat, grass and lettuce leaves. Whole lettuce heads are excluded from plugin breeding feeds. Use Breed with a qualifying mate within 40 m. A single bulk feed can skip HavenRPGâ€™s three-feed Breeder bonus.

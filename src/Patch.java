@@ -107,7 +107,7 @@ class Patch {
                     if(!menu)data=horseInteractionPatch(cf,herdPatch(cf,data));
                     if(!cf.verify(data).isEmpty())throw new AssertionError(cf.verify(data));
                 }
-                if(name.equals("resources/plugin.yml"))data=new String(data,java.nio.charset.StandardCharsets.UTF_8).replace("Claimed-animal breeding menu plus five-feed species breeding-food requirements.","Gamer's Haven gh7 - horse breeding menu on N.").getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                if(name.equals("resources/plugin.yml"))data=new String(data,java.nio.charset.StandardCharsets.UTF_8).replace("Claimed-animal breeding menu plus five-feed species breeding-food requirements.","Gamer's Haven gh8 - reliable crop cutting and horse breeding menu on N.").getBytes(java.nio.charset.StandardCharsets.UTF_8);
                 out.putNextEntry(new JarEntry(e));out.write(data);out.closeEntry();
             }
             if(hooks!=18)throw new AssertionError("Unexpected herd hooks "+hooks);
