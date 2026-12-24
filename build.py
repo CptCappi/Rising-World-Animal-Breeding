@@ -15,8 +15,8 @@ with tempfile.TemporaryDirectory() as tmp:
     run('java',root/'src/BirthFix.java',base,'AnimalBreeding.jar')
     work=tmp/'perf'
     work.mkdir()
-    run('javac','--release','21','-cp',os.pathsep.join(map(str,[api,base])),'-d','.',root/'src/HavenScan.java',root/'src/Herd.java',root/'src/MilkStore.java',root/'src/MilkSurface.java',root/'src/Dairy.java')
+    run('javac','--release','21','-cp',os.pathsep.join(map(str,[api,base])),'-d','.',root/'src/HavenScan.java',root/'src/Herd.java',root/'src/MilkStore.java',root/'src/MilkSurface.java',root/'src/Dairy.java',root/'src/HorseMenu.java')
     run('java','-cp',os.pathsep.join(map(str,[api,base,work])),root/'src/Patch.java')
-    out=root/'AnimalBreeding-gh6.jar'
+    out=root/'AnimalBreeding-gh7.jar'
     out.write_bytes((work/'AnimalBreeding.jar').read_bytes())
     print(hashlib.sha256(out.read_bytes()).hexdigest())

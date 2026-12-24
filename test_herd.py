@@ -3,7 +3,7 @@ from pathlib import Path
 import os, subprocess, sys, tempfile
 jdk=Path(sys.argv[1]).resolve()/'bin'
 api=Path(sys.argv[2]).resolve()
-jar=Path(__file__).resolve().parent/'AnimalBreeding-gh6.jar'
+jar=Path(__file__).resolve().parent/'AnimalBreeding-gh7.jar'
 files={
 'definitions/Npcs': 'public class Npcs {public static class NpcDefinition {public String name="cow";}}',
 'definitions/Items':"""public class Items {
