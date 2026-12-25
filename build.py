@@ -19,4 +19,9 @@ with tempfile.TemporaryDirectory() as tmp:
     run('java','-cp',os.pathsep.join(map(str,[api,base,work])),root/'src/Patch.java')
     out=root/'AnimalBreeding-gh8.jar'
     out.write_bytes((work/'AnimalBreeding.jar').read_bytes())
-    print(hashlib.sha256(out.read_bytes()).hexdigest())
+
+
+    run('javac','--release','21','-cp',api,'-d','gh9',root/'src/HitLink.java')
+    run('java','-cp',os.pathsep.join(map(str,[api,out])),root/'src/HitPatch.java')
+    (root/'AnimalBreeding-gh9.jar').write_bytes((work/'AnimalBreeding-gh9.jar').read_bytes())
+    print(hashlib.sha256((root/'AnimalBreeding-gh9.jar').read_bytes()).hexdigest())
