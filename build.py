@@ -25,3 +25,9 @@ with tempfile.TemporaryDirectory() as tmp:
     run('java','-cp',os.pathsep.join(map(str,[api,out])),root/'src/HitPatch.java')
     (root/'AnimalBreeding-gh9.jar').write_bytes((work/'AnimalBreeding-gh9.jar').read_bytes())
     print(hashlib.sha256((root/'AnimalBreeding-gh9.jar').read_bytes()).hexdigest())
+
+    run('javac','--release','21','-cp',api,'-d','gh10',root/'src/CarryGuard.java',root/'src/CarryTest.java')
+    run('java','-cp',os.pathsep.join(map(str,[api,work/'AnimalBreeding-gh9.jar',work/'gh10'])),root/'src/CarryPatch.java')
+    run('java','-ea','-Xverify:all','-cp',os.pathsep.join(map(str,[api,work/'AnimalBreeding-gh10.jar',work/'gh10'])),'animalbreeding.CarryTest')
+    (root/'AnimalBreeding-gh10.jar').write_bytes((work/'AnimalBreeding-gh10.jar').read_bytes())
+    print(hashlib.sha256((root/'AnimalBreeding-gh10.jar').read_bytes()).hexdigest())

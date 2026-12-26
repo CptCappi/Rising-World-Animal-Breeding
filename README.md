@@ -1,17 +1,21 @@
 # Animal Breeding and Husbandry Expansion
-Community edition for Rising World Unity 0.9.4.5, maintained by CptCappi at Gamerâ€™s Haven.
+Community edition for Rising World Unity 0.9.4.5, maintained by CptCappi at Gamer’s Haven.
 
-**Original plugin by MrBlueishmonkey**, credited as Tim Miller in the plugin metadata. Published with the [authorâ€™s permission to modify and redistribute](https://forum.rising-world.net/thread/15527-animal-breeding-and-husbandry-expansion/?postID=116894#post116894). This is an independent community build. Original assets and code retain their attribution.
+**Original plugin by MrBlueishmonkey**, credited as Tim Miller in the plugin metadata. Published with the [author’s permission to modify and redistribute](https://forum.rising-world.net/thread/15527-animal-breeding-and-husbandry-expansion/?postID=116894#post116894). This is an independent community build. Original assets and code retain their attribution.
 
 ## Install or update
 
-**Install gh9 with a full server restart.** Stop the server, replace the JAR, then start the server.
+**Install gh10 with a full server restart.** Stop the server, replace the JAR, then start the server.
 
 1. Stop the server. Back up your world and the entire AnimalBreeding folder together.
-2. Download the [community ZIP](https://github.com/CptCappi/Rising-World-Animal-Breeding/releases/download/v0.7.46-gh9/AnimalBreeding-0.7.46-gh9.zip). Extract AnimalBreeding/AnimalBreeding.jar under Plugins. Replace the previous JAR, keeping all settings and data. Run only one copy.
+2. Download the [community ZIP](https://github.com/CptCappi/Rising-World-Animal-Breeding/releases/download/v0.7.46-gh10/AnimalBreeding-0.7.46-gh10.zip). Extract AnimalBreeding/AnimalBreeding.jar under Plugins. Replace the previous JAR, keeping all settings and data. Run only one copy.
 3. Start on a test world first. Check the plugin log for AnimalBreeding and the HavenScan batching message during an animal update. Verify a birth, ownership and the next scan before upgrading production. Restore both backups together if rolling back.
 
 [Related crafting and HavenWatch updates](https://github.com/CptCappi/Gamers-Haven-Rising-World-Plugins/releases/tag/rw-0.9.4.5-r9)
+
+## gh10 chicken carrying
+
+Owned chickens can be carried by their owner, or by a claim friend inside the matching owner's claim. Unowned chickens retain normal handling. Includes the gh9 livestock damage fix. Stop the server, back up the world and plugin data, replace the JAR and restart. Local permission checks passed. Retest with an owner, friend and guest in game.
 
 ## gh9 livestock damage
 
@@ -35,10 +39,10 @@ Back up the world and the plugin's Dairy directory together. Each world has its 
 
 ## gh6 herd care and breeding
 
-Build with the command below and run `python test_herd.py /path/to/jdk-27 /path/to/PluginAPI.jar`. Also run `python test_gh9.py /path/to/jdk-27`. The output is `AnimalBreeding-gh9.jar`. Keep only one AnimalBreeding JAR installed. Check for the gh6 herd care log line.
+Build with the command below and run `python test_herd.py /path/to/jdk-27 /path/to/PluginAPI.jar`. Also run `python test_gh9.py /path/to/jdk-27`. The output is `AnimalBreeding-gh10.jar`. Keep only one AnimalBreeding JAR installed. Check for the gh6 herd care log line.
 
-* The 40 m mate search is centered on the selected animal and covers the width of a 32 Ã— 32 pen. Opposite corners can be out of range. Nearby compatible animals you can manage may appear across claim boundaries. The six-second mating delay is unchanged.
-* Right-click with food to contribute up to the remaining five portions per parent. Partial feeds carry over. Cattle take wheat, grass and lettuce leaves. Whole lettuce heads are excluded from plugin breeding feeds. Use Breed with a qualifying mate within 40 m. A single bulk feed can skip HavenRPGâ€™s three-feed Breeder bonus.
+* The 40 m mate search is centered on the selected animal and covers the width of a 32 × 32 pen. Opposite corners can be out of range. Nearby compatible animals you can manage may appear across claim boundaries. The six-second mating delay is unchanged.
+* Right-click with food to contribute up to the remaining five portions per parent. Partial feeds carry over. Cattle take wheat, grass and lettuce leaves. Whole lettuce heads are excluded from plugin breeding feeds. Use Breed with a qualifying mate within 40 m. A single bulk feed can skip HavenRPG’s three-feed Breeder bonus.
 * Crouch and right-click with a whole lettuce head or pumpkin equipped. Choose the cutting action for four leaves or six slices. Leave one backpack slot empty. The menu expires after 30 seconds.
 * Shorn rams and sheep use readable default labels and participate in sheep breeding. Custom names take precedence.
 * Aim at an owned animal within 5 m and use `/herd`. Natural cow pregnancies notify online owners on detection and may notify again after reload. Natural breeding remains enabled.
