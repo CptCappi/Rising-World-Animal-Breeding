@@ -3,12 +3,18 @@ Community edition for Rising World Unity 0.9.4.5, maintained by CptCappi at Game
 
 **Original plugin by MrBlueishmonkey**, credited as Tim Miller in the plugin metadata. Published with the [author’s permission to modify and redistribute](https://forum.rising-world.net/thread/15527-animal-breeding-and-husbandry-expansion/?postID=116894#post116894). This is an independent community build. Original assets and code retain their attribution.
 
+## gh12 horse controls and mount names
+
+Press N while mounted or looking at an eligible owned horse or stallion to open the breeding menu. Use the normal interaction key to ride. This update preserves OZ-managed mount names. Please test both horses and stallions and report any name changes after reconnecting.
+
+Back up the world and AnimalBreeding folder together. Stop the server, replace the single AnimalBreeding JAR and restart. Keep existing data. Thanks to MrBlueishmonkey for the original plugin.
+
 ## Install or update
 
-**Install gh10 with a full server restart.** Stop the server, replace the JAR, then start the server.
+**Install gh12 with a full server restart.** Stop the server, replace the JAR, then start the server.
 
 1. Stop the server. Back up your world and the entire AnimalBreeding folder together.
-2. Download the [community ZIP](https://github.com/CptCappi/Rising-World-Animal-Breeding/releases/download/v0.7.46-gh10/AnimalBreeding-0.7.46-gh10.zip). Extract AnimalBreeding/AnimalBreeding.jar under Plugins. Replace the previous JAR, keeping all settings and data. Run only one copy.
+2. Download the [community ZIP](https://github.com/CptCappi/Rising-World-Animal-Breeding/releases/download/v0.7.46-gh12/AnimalBreeding-0.7.46-gh12.zip). Extract AnimalBreeding/AnimalBreeding.jar under Plugins. Replace the previous JAR, keeping all settings and data. Run only one copy.
 3. Start on a test world first. Check the plugin log for AnimalBreeding and the HavenScan batching message during an animal update. Verify a birth, ownership and the next scan before upgrading production. Restore both backups together if rolling back.
 
 [Related crafting and HavenWatch updates](https://github.com/CptCappi/Gamers-Haven-Rising-World-Plugins/releases/tag/rw-0.9.4.5-r9)
@@ -57,6 +63,8 @@ Build with the command below and run `python test_herd.py /path/to/jdk-27 /path/
 On an isolated server, a foal and a lamb spawned once each across two birth scans. A separate test covered 5,282 NPCs in 112 batches with none missing. In-game newborn ownership still needs confirmation.
 
 ## Development
+The base build below produces gh10. For gh12, place the released gh10 JAR as AnimalBreeding-gh10.jar and PluginAPI.jar in the repository root. With JAVA_HOME pointing to JDK 27 on Windows, run python gh-animal11/build.py then python gh-animal12/build.py. The final JAR is in gh-animal12.
+
 The included upstream/AnimalBreeding.before.jar is the **previously patched binary baseline** with the texture fix applied. The original project source is unavailable here. src/FixTextureDispose.java documents that prior transformation. Do not apply it twice.
 
 Run `python build.py /path/to/jdk-27 /path/to/PluginAPI.jar` with Python 3 and the Rising World 0.9.4.5 API. BirthFix checks the baseline hash. Patch applies the scan, herd care and dairy changes. Helpers target Java 21. Compare extracted entries when rebuilding since archive timestamps vary.
