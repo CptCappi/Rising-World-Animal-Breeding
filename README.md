@@ -3,19 +3,40 @@ Community edition for Rising World Unity 0.9.4.5, maintained by CptCappi at Game
 
 **Original plugin by MrBlueishmonkey**, credited as Tim Miller in the plugin metadata. Published with the [author’s permission to modify and redistribute](https://forum.rising-world.net/thread/15527-animal-breeding-and-husbandry-expansion/?postID=116894#post116894). This is an independent community build. Original assets and code retain their attribution.
 
-## gh12 horse controls and mount names
+## gh13 critical performance update for servers with large NPC populations
 
-Press N while mounted or looking at an eligible owned horse or stallion to open the breeding menu. Use the normal interaction key to ride. This update preserves OZ-managed mount names. Please test both horses and stallions and report any name changes after reconnecting.
+**[Download AnimalBreeding 0.7.46-gh13](https://github.com/CptCappi/Rising-World-Animal-Breeding/releases/download/v0.7.46-gh13/AnimalBreeding-0.7.46-gh13.zip)** · [Release notes and checksums](https://github.com/CptCappi/Rising-World-Animal-Breeding/releases/tag/v0.7.46-gh13)
 
-Back up the world and AnimalBreeding folder together. Stop the server, replace the single AnimalBreeding JAR and restart. Keep existing data. Thanks to MrBlueishmonkey for the original plugin.
+In gh12, AnimalBreeding scanned every NPC for nameplates every 0.75 seconds, even when nobody could see them. On a large world that can mean thousands of unnecessary attribute checks per second. We recommend updating at your next maintenance window, especially on always-on servers.
+
+- **Empty server** — The last departure clears stale labels once. Scheduled nameplate scans then stop until a player connects. Breeding, births and animal care continue.
+- **Players online** — The plugin checks for viewer changes every 0.75 seconds. With the same players connected, it scans the roster at most once every six seconds. Joins, departures and rapid reconnects trigger a refresh on the next check.
+- **Gameplay** — Claims, renames and transfers still update directly. Ownership and protection checks are unchanged. A name changed by another plugin may take about six seconds plus scheduling time to appear.
+
+### What we tested
+
+We ran both compiled builds against a simulated game API with 6,259 NPCs, including 167 owned animals. Over eight timer checks, gh13 eliminated scheduled nameplate scans while empty and reduced them by **87.5%** with a stable audience.
+
+| Scheduled nameplate work over eight checks | Full scans | Attribute reads | Existence checks |
+| --- | ---: | ---: | ---: |
+| gh12, empty or occupied | 8 | 4,384 | 52,744 |
+| gh13, empty | 0 | 0 | 0 |
+| gh13, first viewer and seven steady checks | 1 | 548 | 6,593 |
+
+The test measures nameplate work only. It does not establish how much memory a server will save or whether network stalls will stop. Live multiplayer reconnects still need confirmation.
 
 ## Install or update
 
-**Install gh12 with a full server restart.** Stop the server, replace the JAR, then start the server.
+1. Try the update on a test world first. Stop the server and back up the world and the entire `Plugins/AnimalBreeding` folder together.
+2. Extract the release ZIP. Replace only `Plugins/AnimalBreeding/AnimalBreeding.jar`. Keep existing data and settings, and keep the previous JAR outside the active plugin directory.
+3. Start the server. Look for `[AnimalBreeding] gh13 nameplates active` and the HavenScan batching message. The internal version stays at `0.7.46` for compatibility. Use the gh13 log line or the JAR checksum to identify this build.
+4. With two players, have one reconnect while the other stays online. Check for missing or duplicate labels, then rename an animal and verify both players see it. Leave the server empty, rejoin and check the labels again. Verify mount names and breeding before wider rollout.
 
-1. Stop the server. Back up your world and the entire AnimalBreeding folder together.
-2. Download the [community ZIP](https://github.com/CptCappi/Rising-World-Animal-Breeding/releases/download/v0.7.46-gh12/AnimalBreeding-0.7.46-gh12.zip). Extract AnimalBreeding/AnimalBreeding.jar under Plugins. Replace the previous JAR, keeping all settings and data. Run only one copy.
-3. Start on a test world first. Check the plugin log for AnimalBreeding and the HavenScan batching message during an animal update. Verify a birth, ownership and the next scan before upgrading production. Restore both backups together if rolling back.
+To roll back, stop the server and restore your previous JAR. Keep current world and plugin data unless recovery requires restoring the paired backup. A world restore discards subsequent player progress.
+
+## gh12 horse controls and mount names
+
+Press N while mounted or looking at an eligible owned horse or stallion to open the breeding menu. Use the normal interaction key to ride. This update preserves OZ-managed mount names. Please test both horses and stallions and report any name changes after reconnecting.
 
 [Related crafting and HavenWatch updates](https://github.com/CptCappi/Gamers-Haven-Rising-World-Plugins/releases/tag/rw-0.9.4.5-r9)
 
@@ -63,6 +84,19 @@ Build with the command below and run `python test_herd.py /path/to/jdk-27 /path/
 On an isolated server, a foal and a lamb spawned once each across two birth scans. A separate test covered 5,282 NPCs in 112 batches with none missing. In-game newborn ownership still needs confirmation.
 
 ## Development
+
+### Build gh13
+
+Use Python 3.10 or newer and set `JAVA_HOME` to JDK 27. Put the JAR from the [published gh12 archive](https://github.com/CptCappi/Rising-World-Animal-Breeding/releases/download/v0.7.46-gh12/AnimalBreeding-0.7.46-gh12.zip) in `gh-animal12/AnimalBreeding.jar`. Copy the Rising World 0.9.4.5 `Data/Java/PluginAPI.jar` to the repository root. From that root, run the following command.
+
+```sh
+python -B gh-animal13/build.py
+```
+
+The build checks both input hashes, verifies the bytecode and runs the [offline regression tests](https://github.com/CptCappi/Rising-World-Animal-Breeding/tree/v0.7.46-gh13/gh-animal13/tests) against both versions. The output is `gh-animal13/AnimalBreeding.jar`. Use `--base`, `--api` and `--jdk` for alternate input paths. The build expects the published gh12 binary because rebuilding earlier versions can change archive timestamps.
+
+### Earlier builds
+
 The base build below produces gh10. For gh12, place the released gh10 JAR as AnimalBreeding-gh10.jar and PluginAPI.jar in the repository root. With JAVA_HOME pointing to JDK 27 on Windows, run python gh-animal11/build.py then python gh-animal12/build.py. The final JAR is in gh-animal12.
 
 The included upstream/AnimalBreeding.before.jar is the **previously patched binary baseline** with the texture fix applied. The original project source is unavailable here. src/FixTextureDispose.java documents that prior transformation. Do not apply it twice.
